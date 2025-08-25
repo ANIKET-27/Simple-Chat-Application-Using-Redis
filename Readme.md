@@ -72,7 +72,7 @@ The entire application can be run easily using Docker Compose or manually for de
 
 ### Run the Application:
 
-#### 1: Using Docker Compose (Recommended)
+#### 1: Docker Compose For Setting up Infa.
 
 1.  Navigate to the root directory of the project (where `docker-compose.yml` is located).
 2.  Run the following command:
@@ -83,7 +83,7 @@ The entire application can be run easily using Docker Compose or manually for de
 
 ---
 
-#### 2: Run Manually 
+#### 2: Run Manually the SpringBoot Application in the same order.
 
 1.  Make sure Redis is already installed and running locally (e.g., by starting `redis-server`).
 2.  Start the microservices one by one in the following order, as services depend on the discovery service being available first. Run each command in a separate terminal.
