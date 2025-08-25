@@ -1,0 +1,10 @@
+# Docker Compose file version 3.8
+version: '3.8'
+
+services:
+  # The shared Redis database service
+  redis:
+    image: redis:7-alpine
+    container_name: chat-redis
+    ports:
+      - "6379:6379"

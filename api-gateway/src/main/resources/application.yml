@@ -1,0 +1,43 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    # This is the name the gateway will use to register itself in Eureka
+    name: API-GATEWAY
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          # Enables the gateway to find services through Eureka
+          enabled: true
+      routes:
+        # Route 1: Room Service
+        - id: room_service_route
+          uri: lb://ROOM-SERVICE
+          predicates:
+            - Path=/api/chatapp/chatrooms, /api/chatapp/chatrooms/**
+
+        # Route 2: Message Service
+        - id: message_service_route
+          uri: lb://MESSAGE-SERVICE
+          predicates:
+            - Path=/api/chatapp/messages, /api/chatapp/messages/**
+
+        # Route 3: WebSocket Service
+        - id: websocket_service_route
+          uri: lb://WEBSOCKET-SERVICE
+          predicates:
+            - Path=/ws/**
+
+# Logging configuration (set to INFO for normal operation)
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO
+    org.springframework.web: INFO
+
+# Tells your gateway where to find the Eureka server
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
